@@ -1,0 +1,6 @@
+Próba lokalna. Emulacja DynamoDB i SQS, ręczne dostarczenie z kolejki.
+HTTP 202 {"requestId": "10000000-0000-4000-8000-000000000001", "statusUrl": "/requests/10000000-0000-4000-8000-000000000001"}
+HTTP 200 {"requestId": "10000000-0000-4000-8000-000000000001", "status": "PENDING", "apiVersion": "1.0.0"}
+HTTP 200 {"requestId": "10000000-0000-4000-8000-000000000001", "status": "COMPLETED", "apiVersion": "1.0.0", "result": {"decision": "APPROVED", "reason": "IN_STOCK"}}
+Wynik po ponownym dostarczeniu był identyczny.
+HTTP 200 {"requestId": "10000000-0000-4000-8000-000000000001", "statusUrl": "/requests/10000000-0000-4000-8000-000000000001", "status": "COMPLETED", "apiVersion": "1.0.0", "result": {"decision": "APPROVED", "reason": "IN_STOCK"}}

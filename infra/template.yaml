@@ -1,0 +1,119 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Parameters:
+  Stage:
+    Type: String
+    Default: draft
+    AllowedValues: [draft, queue, rules]
+  ConsumerEnabled:
+    Type: String
+    Default: 'true'
+    AllowedValues: ['true', 'false']
+Conditions:
+  Async: !Not [!Equals [!Ref Stage, draft]]
+  FullRules: !Equals [!Ref Stage, rules]
+  Consume: !Equals [!Ref ConsumerEnabled, 'true']
+Resources:
+  Orders:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: requestId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: requestId
+          KeyType: HASH
+  RequestQueue:
+    Type: AWS::SQS::Queue
+    Condition: Async
+    Properties:
+      VisibilityTimeout: 45
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      Auth:
+        EnableIamAuthorizer: true
+        DefaultAuthorizer: AWS_IAM
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../app/
+      Handler: api.handler
+      Runtime: python3.12
+      Timeout: 7
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref Orders
+          QUEUE_URL: !If [Async, !Ref RequestQueue, '']
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: ['dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:UpdateItem']
+              Resource: !GetAtt Orders.Arn
+            - !If
+              - Async
+              - Effect: Allow
+                Action: sqs:SendMessage
+                Resource: !GetAtt RequestQueue.Arn
+              - !Ref AWS::NoValue
+      Events:
+        Post:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /requests
+            Method: POST
+        Get:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /requests/{id}
+            Method: GET
+  WorkerFunction:
+    Type: AWS::Serverless::Function
+    Condition: Async
+    Properties:
+      CodeUri: ../app/
+      Handler: worker.handler
+      Runtime: python3.12
+      Timeout: 7
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref Orders
+          FULL_RULES: !If [FullRules, 'true', 'false']
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: ['dynamodb:GetItem', 'dynamodb:UpdateItem']
+              Resource: !GetAtt Orders.Arn
+            - Effect: Allow
+              Action: ['sqs:ReceiveMessage', 'sqs:DeleteMessage', 'sqs:GetQueueAttributes']
+              Resource: !GetAtt RequestQueue.Arn
+      Events:
+        Queue:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt RequestQueue.Arn
+            Enabled: !If [Consume, true, false]
+            BatchSize: 1
+            FunctionResponseTypes: [ReportBatchItemFailures]
+  ApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${ApiFunction}'
+      RetentionInDays: 7
+  WorkerLogs:
+    Type: AWS::Logs::LogGroup
+    Condition: Async
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${WorkerFunction}'
+      RetentionInDays: 7
+Outputs:
+  ApiUrl:
+    Value: !Sub 'https://${HttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
+  ApiFunctionName:
+    Value: !Ref ApiFunction
+  WorkerFunctionName:
+    Condition: Async
+    Value: !Ref WorkerFunction

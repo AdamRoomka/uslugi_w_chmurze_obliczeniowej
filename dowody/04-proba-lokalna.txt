@@ -1,0 +1,7 @@
+Próba lokalna. API wywołane bezpośrednio, z emulacją DynamoDB.
+HTTP 201 {"requestId": "10000000-0000-4000-8000-000000000001", "statusUrl": "/requests/10000000-0000-4000-8000-000000000001"}
+HTTP 200 {"requestId": "10000000-0000-4000-8000-000000000001", "status": "DRAFT", "apiVersion": "1.0.0"}
+HTTP 200 {"requestId": "10000000-0000-4000-8000-000000000001", "statusUrl": "/requests/10000000-0000-4000-8000-000000000001", "status": "DRAFT", "apiVersion": "1.0.0"}
+HTTP 409 {"error": "Identyfikator jest już użyty dla innych danych"}
+HTTP 400 {"error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
+HTTP 404 {"error": "Brak zlecenia"}

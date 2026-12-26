@@ -1,0 +1,19 @@
+Próba lokalna. Emulacja S3, SQS i DynamoDB. Każdy wiersz ma własne ID.
+caseId,group,requestId,decision,reason
+O01,standard,4f9dd508-8647-50c3-bd76-d7b534d98450,APPROVED,IN_STOCK
+O02,standard,0e105ee3-29b6-5fd0-81ee-3357abc02685,APPROVED,IN_STOCK
+O03,standard,bee7c536-a27d-5abb-b41a-69721d656ad2,APPROVED,IN_STOCK
+O04,standard,6f996ac3-d819-50eb-a4bb-e424e2d3fa45,REJECTED,OUT_OF_STOCK
+O05,limit,3c9e2055-9bf5-5b5b-adac-6bf6581af04f,APPROVED,IN_STOCK
+O06,limit,402a8756-ca8e-5da0-b52e-6afddcfbb409,REJECTED,OUT_OF_STOCK
+O07,limit,799d7063-c73f-5929-b28a-55f649d685c9,REJECTED,OUT_OF_STOCK
+O08,limit,551c6f7d-bfdc-5af9-b59f-b6bd22d2c55e,REJECTED,UNKNOWN_SKU
+O09,retry,3b88e65a-65d6-51cb-84b8-c86608c9a3b1,APPROVED,IN_STOCK
+O10,retry,9613c838-f186-5d4f-93b3-4a3719cfa7c3,APPROVED,IN_STOCK
+O11,retry,3d7fb00a-fea9-52c6-9884-8a2cdaaa19f6,APPROVED,IN_STOCK
+O12,retry,e9b3f90f-6a2f-5fe5-94ab-a35f548376a0,APPROVED,IN_STOCK
+
+standard: 1/4 = 25%
+limit: 3/4 = 75%
+retry: 0/4 = 0%
+O06: 6 sztuk SKU-A przekracza dostępność 5 sztuk. Wynik REJECTED, OUT_OF_STOCK.
