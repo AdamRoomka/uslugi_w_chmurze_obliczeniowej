@@ -1,12 +1,22 @@
-# Dowody · Laboratorium 03
+# Lab 03 · Prywatne S3 i ograniczony odczyt
 
-- Zapisz wynik odczytu własnego CSV i odmowę odczytu istniejącego obiektu kontrolnego.
-- Dodaj informację o roli odczytującej, obu prefiksach i ustawieniu Block Public Access.
+Próba wykonana w AWS w regionie eu-north-1. Próbkę zamówień umieszczono pod
+kluczem `uwb-orders/input/orders.csv`. Obiekt kontrolny znajdował się pod
+`kontrola/proba.txt` w tym samym buckecie. Sprawdzono cztery aktywne opcje
+Block Public Access. Istnienie pliku kontrolnego potwierdzono operacją
+HeadObject na roli wdrażającej.
 
-## Wyniki z uruchomienia
+Obie próby GetObject wykonano w tej samej sesji roli czytającej
+`uwb-lab3`. Polityka `ReadSampleOnly` zezwalała wyłącznie na
+`s3:GetObject` pod `uwb-orders/input/*`.
 
-Do uzupełnienia po wykonaniu prób.
+~~~text
+Control object bytes: 31
+Lab 3 reader session: True
+Sample bytes: 379
+CSV lines: 13
+Control object HTTP error: AccessDenied
+~~~
 
-## Link do commita
-
-Do uzupełnienia po publikacji.
+CSV zawierał nagłówek i 12 rekordów. Próba odczytu istniejącego obiektu
+pod innym prefiksem zakończyła się odmową.
