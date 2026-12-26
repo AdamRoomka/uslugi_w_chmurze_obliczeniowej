@@ -17,7 +17,6 @@ publikować obrazy w jednym prywatnym repozytorium ECR.
 | Wersja | Tag powiązany z commitem | Digest |
 | --- | --- | --- |
 | 1.0.0 | `e89cde75e4b98aae01892f80b9559b48c33212ed` | `sha256:24a02d986a1fae7c54693837c29fdc313d8da4a061957c8ab80f2560ff2c0a40` |
-
 | 1.1.0 | `ee2b1ec2803d0ae7d755e644af6955b6d2baacff` | `sha256:962b4fd58803270c414524761ea8a0807c9f5c67961c12476a69b9da2b4cad7c` |
 
 ## Odczyt tego samego zlecenia
