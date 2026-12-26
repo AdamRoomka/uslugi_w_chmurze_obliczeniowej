@@ -53,4 +53,4 @@ jobs:
         run: |
           (cd app && zip -q "../api.zip" api.py rules.py version.py)
           aws lambda update-function-code --function-name "$API_FUNCTION" --zip-file fileb://api.zip --query LastUpdateStatus --output text
-          aws lambda wait function-updated-v2 --function-name "$API_FUNCTION"
+          aws lambda wait function-updated --function-name "$API_FUNCTION"

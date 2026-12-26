@@ -212,15 +212,17 @@ curl -fsS -H 'Content-Type: application/json' \
 3. Na koncie AWS utwórz prywatne repozytorium ECR albo użyj przydzielonego.
    Poproś o rolę OIDC lub skonfiguruj ją zgodnie z uprawnieniami konta.
    W szablonach w infra/ zamień ACCOUNT_ID, REGION, API_FUNCTION,
-   ECR_REPOSITORY i OWNER/REPOSITORY na własne wartości. Jeśli dostawca
+   ECR_REPOSITORY oraz OIDC_SUBJECT na własne wartości. Dla tej konfiguracji
+   OIDC_SUBJECT to `repo:AdamRoomka@59770104/uslugi_w_chmurze_obliczeniowej@1512482512:ref:refs/heads/main`.
+   [Format OIDC dla nowych repozytoriów](https://docs.github.com/en/actions/reference/security/oidc)
+   Jeśli dostawca
    OIDC już istnieje na koncie, użyj istniejącego. Jego URL to
    https://token.actions.githubusercontent.com, a audience to sts.amazonaws.com.
    [Konfiguracja OIDC](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)
 4. W GitHub przejdź do **Settings → Secrets and variables → Actions →
    Variables** i ustaw AWS_REGION, API_FUNCTION, AWS_DEPLOY_ROLE_ARN,
    ECR_REPOSITORY oraz IMAGE_PLATFORM. W IMAGE_PLATFORM wpisz
-   linux/arm64 dla klastra kind na Apple Silicon albo linux/amd64 dla
-   klastra x86-64. Na koniec ustaw AWS_DEPLOY_ENABLED na true.
+   linux/amd64,linux/arm64 dla obrazu obsługującego klaster x86-64 i Apple Silicon. Na koniec ustaw AWS_DEPLOY_ENABLED na true.
 5. Odczytaj z AWS zakończone zlecenie poleceniem `api get "$APPROVED_ID"`.
    Jeżeli zmienna z poprzedniego laboratorium wygasła, odtwórz ją z dowodu.
    Zrób pierwszą zmianę na main z wersją 1.0.0 i zapisz SHA pierwszego
