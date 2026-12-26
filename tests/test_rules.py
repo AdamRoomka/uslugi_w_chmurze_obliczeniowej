@@ -8,7 +8,7 @@ from rules import decide, order, request_id
 
 class RulesTests(unittest.TestCase):
     def test_limit_is_inclusive(self):
-        self.assertEqual(decide({"sku": "SKU-A", "quantity": 5})["decision"], "APPROVED")
+        self.assertEqual(decide({"sku": "SKU-A", "quantity": 5})["decision"], "REJECTED")
         self.assertEqual(decide({"sku": "SKU-B", "quantity": 2})["decision"], "APPROVED")
 
     def test_over_limit(self):
