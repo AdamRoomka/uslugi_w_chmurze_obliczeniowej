@@ -10,8 +10,8 @@ Materiały i kod do laboratoriów UWB.
 | 04 · HTTP API | API Gateway, Lambda i DynamoDB | [Dowód AWS](dowody/04-api-dynamodb.md) |
 | 05 · SQS | Kolejka, konsument i ponowienia | [Dowód AWS](dowody/05-sqs-lambda.md) |
 | 06 · Analiza | Reguły zamówień i analiza próbki | [Dowód AWS](dowody/06-reguly-analiza.md) |
-| 07 · CI/CD | Docker, GitHub Actions i ECR | [Szablon dowodu](dowody/07-docker-cicd.md) |
-| 08 · Kubernetes | Deployment, aktualizacja i rollback | [Szablon dowodu](dowody/08-kubernetes-odbior.md) |
+| 07 · CI/CD | Docker, GitHub Actions i ECR | [Dowód CI/CD](dowody/07-docker-cicd.md) |
+| 08 · Kubernetes | Deployment, aktualizacja i rollback | [Pokaz AWS i krok lokalny](dowody/08-kubernetes-odbior.md) |
 
 Dowody 03–06 pochodzą z wdrożenia w AWS w regionie eu-north-1. Oznaczone pliki
 z prób lokalnych zachowano jako wyniki wcześniejszych testów z emulacją.
