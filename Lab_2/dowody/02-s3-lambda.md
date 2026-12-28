@@ -46,7 +46,7 @@ $ lstk status
 
 Potwierdzenie poprawnego stanu środowiska w terminalu:
 
-Zrzut w lokalnym komplecie dowodów: **Status środowiska LocalStack w terminalu** (\`00-lstk-status.png\`).
+Status środowiska LocalStack w terminalu – zrzut archiwalny (niepublikowany).
 
 ### Zestawienie nazw zasobów
 
@@ -112,7 +112,7 @@ lstk aws s3 sync www/ s3://raport-koszykow-static/
 
 Stronę zweryfikowano w przeglądarce pod adresem `http://raport-koszykow-static.s3-website.localhost.localstack.cloud:4566/`:
 
-Zrzut w lokalnym komplecie dowodów: **Statyczna strona w S3 (wersja początkowa)** (\`01-s3-static.png\`).
+Statyczna strona w S3 (wersja początkowa) – zrzut archiwalny (niepublikowany).
 
 ### Test aktualizacji treści na hostingu statycznym
 
@@ -130,7 +130,7 @@ lstk aws s3 cp www/index.html s3://raport-koszykow-static/index.html
 
 Po ponownym załadowaniu strony w przeglądarce potwierdzono zaktualizowaną treść:
 
-Zrzut w lokalnym komplecie dowodów: **Statyczna strona w S3 po aktualizacji** (\`01b-s3-static-updated.png\`).
+Statyczna strona w S3 po aktualizacji – zrzut archiwalny (niepublikowany).
 
 ---
 
@@ -186,14 +186,14 @@ Działanie funkcji przetestowano dla dwóch różnych wartości parametru `imie`
 1. **Dla wartości `Daniel` (`?imie=Daniel`):**
    Adres: `http://raport-koszykow.lambda-url.us-east-1.localhost.localstack.cloud:4566/?imie=Daniel`
 
-   Zrzut w lokalnym komplecie dowodów: **Dynamiczna strona wygenerowana dla Daniela** (\`02-lambda-daniel.png\`).
+   Dynamiczna strona wygenerowana dla Daniela – zrzut archiwalny (niepublikowany).
 
 2. **Dla wartości `Tadeusz` (`?imie=Tadeusz`):**
    Adres: `http://raport-koszykow.lambda-url.us-east-1.localhost.localstack.cloud:4566/?imie=Tadeusz`
 
    Na stronie wyświetlił się nagłówek „Raport dla Tadeusz” (zgodnie z nieodmienioną wartością parametru przekazaną w zapytaniu):
 
-   Zrzut w lokalnym komplecie dowodów: **Dynamiczna strona wygenerowana dla Tadeusza** (\`03-lambda-tadeusz.png\`).
+   Dynamiczna strona wygenerowana dla Tadeusza – zrzut archiwalny (niepublikowany).
 
 ---
 
@@ -288,7 +288,7 @@ lstk aws s3 cp template.html s3://raport-koszykow-templates/template.html
 
 Weryfikacja pod adresem `http://raport-koszykow.lambda-url.us-east-1.localhost.localstack.cloud:4566/?imie=Tadeusz`:
 
-Zrzut w lokalnym komplecie dowodów: **Dynamiczna strona po aktualizacji szablonu w S3** (\`04-lambda-updated.png\`).
+Dynamiczna strona po aktualizacji szablonu w S3 – zrzut archiwalny (niepublikowany).
 
 W wyniku ponownego przesłania pliku poleceniem `lstk aws s3 cp template.html s3://raport-koszykow-templates/template.html` podmieniony został bezpośrednio obiekt **`template.html`** w prywatnym buckecie **`raport-koszykow-templates`**. Zmiana stała się widoczna natychmiast po odświeżeniu adresu Function URL, bez ponownego pakowania ani wdrażania kodu funkcji `raport-koszykow-fn`.
 
@@ -354,3 +354,25 @@ Wcześniejsze zrzuty pokazują wartości Daniel oraz Tadeusz. Aktualna karta
 wymienia Olę i Jana. Po ponownym uruchomieniu LocalStack dołącz zrzuty dla
 `?imie=Ola` oraz `?imie=Jan`, zachowując widoczny pasek adresu i jedno
 zdjęcie z dopisanym zdaniem w szablonie.
+
+
+## Dodatkowe dowody wykonania na Windows
+
+LocalStack uruchomiono w Docker Desktop.
+Odtworzono zasoby S3 oraz funkcję Lambda.
+
+### Raport dla Oli
+
+![Raport dla Oli po aktualizacji szablonu](img/02-lambda-ola.png)
+
+### Raport dla Jana
+
+![Raport dla Jana](img/03-lambda-jan.png)
+
+### Zaktualizowana strona S3
+
+![Strona S3 po aktualizacji](img/01-po-zmianie.png)
+
+### Wyniki testów HTTP
+
+[Wyniki testów HTTP](02-http.txt)

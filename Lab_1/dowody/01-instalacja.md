@@ -1,13 +1,15 @@
-# Dowody · Laboratorium 01
 
-- Polecenia kursu: git --version, code --version, docker --version i docker run hello-world.
-- Dodaj jeden zrzut terminala z czterema wynikami. Wyślij go na potwierdzony adres prowadzącego.
+# Dowody · Laboratorium 01
 
 ## Wyniki z uruchomienia
 
-Sprawdzono na bieżącym Macu: Git 2.50.1, Visual Studio Code 1.148.0. Polecenie docker jest niedostępne. Ponów cztery próby po uruchomieniu Docker Desktop.
-Do uzupełnienia po wykonaniu prób.
+System: Windows x64, Git Bash.
 
-## Link do commita
+- Git: 2.54.0.windows.1
+- Visual Studio Code: 1.151.1
+- Docker: 29.4.3
+- Test hello-world: zakończony pomyślnie.
 
-Do uzupełnienia po publikacji.
+![Sprawdzenie Git, VS Code i Dockera](01-terminal.png)
+
+[Wyniki terminala](01-terminal.txt)
