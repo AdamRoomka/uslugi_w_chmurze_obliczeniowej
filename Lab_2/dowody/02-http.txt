@@ -1,0 +1,83 @@
+HTTP/1.1 200 OK
+Server: TwistedWeb/26.10.0
+Date: Mon, 28 Dec 2026 14:07:00 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+x-amzn-requestid: 1aa2e636-fbd4-4cce-a44d-3a77fc65d551
+x-amzn-trace-id: fc5b961b-9cd1-4d90-adab-b3d02e7325ce
+Content-Length: 583
+x-localstack: 2026.12.2
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Raport koszyków</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 30px;
+            border: 3px solid #10b981;
+            border-radius: 10px;
+        }
+        h1 { color: #10b981; }
+    </style>
+</head>
+<body>
+    <h1>Raport dla Ola</h1>
+    <p>Nowe zdanie dodane do szablonu w S3 bez przebudowy Lambdy.</p>
+</body>
+</html>
+
+HTTP/1.1 200 OK
+Server: TwistedWeb/26.10.0
+Date: Mon, 28 Dec 2026 14:07:04 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+x-amzn-requestid: acb6d333-cea3-4ece-a33b-d4c42965aef1
+x-amzn-trace-id: f073773e-9f60-4f2f-863f-2c6a97791d06
+Content-Length: 583
+x-localstack: 2026.12.2
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Raport koszyków</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 30px;
+            border: 3px solid #10b981;
+            border-radius: 10px;
+        }
+        h1 { color: #10b981; }
+    </style>
+</head>
+<body>
+    <h1>Raport dla Jan</h1>
+    <p>Nowe zdanie dodane do szablonu w S3 bez przebudowy Lambdy.</p>
+</body>
+</html>
+
+HTTP/1.1 400 BAD REQUEST
+Server: TwistedWeb/26.10.0
+Date: Mon, 28 Dec 2026 14:07:05 GMT
+Content-Type: text/plain; charset=utf-8
+Connection: keep-alive
+x-amzn-requestid: 61925e01-ded0-4416-920e-1f5601581605
+x-amzn-trace-id: 5ed1cfdc-817d-429f-b4b8-57c4d47e7f5d
+Content-Length: 71
+x-localstack: 2026.12.2
+
+Błąd 400: Podaj niepusty parametr 'imie' w adresie URL, np. ?imie=Jan
+
+    <h1>Raport dla {{IMIE}}</h1>

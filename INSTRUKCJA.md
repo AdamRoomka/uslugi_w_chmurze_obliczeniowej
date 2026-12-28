@@ -181,7 +181,7 @@ api get "$REJECTED_ID"
 api get "$RETRY_ID"
 aws logs tail "/aws/lambda/$WORKER_FUNCTION" --since 20m --filter-pattern "\"$RETRY_ID\""
 aws s3 cp --profile "$READER_PROFILE" "s3://$BUCKET/$PREFIX/input/orders.csv" build/orders.csv
-api analyze build/orders.csv dowody/06-wyniki
+api analyze build/orders.csv Lab_6/dowody/06-wyniki
 ~~~
 
 Powtarzaj GET co kilka sekund do COMPLETED. W przypadku ponowienia konsument
